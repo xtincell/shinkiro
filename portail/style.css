@@ -218,3 +218,54 @@ a.carte:hover { border-color: var(--bord-vif); background: var(--fond-3); }
   .bandeau-int { padding: .6rem 1rem; gap: .8rem; }
   h1 { font-size: 1.5rem; }
 }
+
+/* Le portail alterne planches visuelles et fiches de référence. */
+:root { --texte-2: #acb5bb; --texte-3: #929ea4; }
+.bandeau-int { align-items: center; }
+.nav { gap: .3rem 1rem; }
+.nav a { display: inline-flex; align-items: center; gap: .34rem; min-height: 36px; }
+.nav .picto { width: 15px; height: 15px; }
+.picto { flex: none; vertical-align: middle; }
+h1 { font-size: clamp(1.9rem, 3.8vw, 3.2rem); line-height: 1.15; overflow-wrap: anywhere; }
+h1 > .picto { width: .85em; height: .85em; color: var(--accent); margin-right: .1em; }
+h2 { margin-top: 3rem; padding-top: 1.3rem; }
+main > p, main > blockquote { max-width: 78ch; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.ouverture { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(2rem,5vw,5rem); align-items: center; }
+.ouverture h1 { font: 500 clamp(3.5rem,6vw,6rem)/1 Georgia,serif; letter-spacing: -.055em; color: #f2eee4; margin: 0; }
+.ouverture .intro { font-size: clamp(1.12rem,1.55vw,1.4rem); margin: 1.25rem 0 1.7rem; max-width: 32ch; }
+.entree-suite { display:inline-flex; gap:.7rem; align-items:center; padding: .7rem 1.1rem; color:#101e19; background:#a5ddbc; font-weight:650; text-decoration:none; border-radius: 4px; }
+.gravure { width:100%; height:auto; aspect-ratio:1.75; object-fit:cover; border-radius:3px 40px 3px 3px; }
+.apercus { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.9rem,2.6vw,2.2rem); margin: clamp(2rem,4vw,4rem) 0; }
+.apercu { display:grid; grid-template-columns:1fr auto; gap:.8rem; align-items:center; color:var(--texte); text-decoration:none; padding-bottom:.7rem; border-bottom:1px solid var(--bord-vif); }
+.apercu img { grid-column:1/-1; width:100%; height:auto; border-radius:3px; }
+.apercu small,.apercu strong { display:block; }
+.apercu small { color:var(--texte-2); font-size:.83rem; }
+.apercu strong { font-size:clamp(1rem,1.5vw,1.22rem); }
+.apercu .picto,.apercu:hover strong { color:var(--accent); }
+.vue-outil { max-width:760px; margin:1.8rem 0 2.8rem; }
+.vue-outil img { display:block; width:100%; height:auto; border:1px solid var(--bord); }
+.vue-outil figcaption { font-size:.85rem; color:var(--texte-2); margin-top:.5rem; }
+@media(max-width: 820px) {
+  .bandeau-int { display:block; }
+  .nav { flex-wrap:nowrap; overflow:auto; padding: .15rem 3px; gap:1rem; }
+  .nav a { white-space:nowrap; }
+  .ouverture { grid-template-columns:1fr; gap:1.4rem; }
+  .ouverture .intro { max-width:48ch; margin:.8rem 0 1.2rem; }
+  .gravure { aspect-ratio:2.25; }
+}
+@media(max-width: 560px) {
+  .apercus { grid-template-columns:1fr; }
+  .apercu { grid-template-columns: 30% 1fr auto; }
+  .apercu img { grid-column:auto; }
+  .grille > *, .carte { min-width:0; overflow-wrap:anywhere; }
+}
+.fiche-entete { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); align-items:center; gap:clamp(1.5rem,4vw,4rem); margin:1.5rem 0 2.5rem; }
+.fiche-entete .vue-outil { margin:0; }
+.planche-couche,.vignette-couche { display:block; width:100%; height:auto; object-fit:cover; border-radius:3px; }
+.planche-couche { aspect-ratio:1.85; }
+.vignette-couche { aspect-ratio:3; margin-bottom:1rem; }
+@media(max-width:720px) { .fiche-entete { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:720px) {
+  .source, main p code { white-space:normal; overflow-wrap:anywhere; max-width:100%; }
+}
