@@ -13,7 +13,7 @@
  *   node portail/construire.mjs
  */
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync, copyFileSync, cpSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -53,21 +53,59 @@ const ko = (n) => n == null ? "—"
 /* ── la page ────────────────────────────────────────────────────────── */
 
 const NAV = [
-  ["index.html", "Accueil"],
-  ["suite.html", "La suite"],
-  ["la-barre.html", "La Barre"],
-  ["catalogue.html", "Le catalogue"],
-  ["topologie.html", "Topologie"],
-  ["decisions.html", "Décisions"],
-  ["dispositif.html", "Anti-dérive"],
-  ["livrables.html", "Livrables"],
-  ["perimetre.html", "Périmètre"],
+  ["index.html", "Accueil", "compass"],
+  ["suite.html", "La suite", "layers"],
+  ["la-barre.html", "La Barre", "panels-top-left"],
+  ["catalogue.html", "Le catalogue", "book-open"],
+  ["topologie.html", "Topologie", "network"],
+  ["decisions.html", "Décisions", "scale"],
+  ["dispositif.html", "Anti-dérive", "shield-check"],
+  ["livrables.html", "Livrables", "package-check"],
+  ["perimetre.html", "Périmètre", "scan"],
 ];
+
+const ICONES_COMPOSANTS = {
+  "adve-project": "rocket",
+  "la-fusee-blueprint": "map",
+  "indice-maturite": "gauge",
+  "market-expansion-system": "globe",
+  "galahad-landing": "flag",
+  "galahad": "sailboat",
+  "radar": "radar",
+  "talos": "shield-check",
+  "hulysse": "telescope",
+  "danmem": "database",
+  "hermes-cockpit": "gauge",
+  "la-barre": "panels-top-left",
+  "argos-studio": "scan-eye",
+  "charadesign-generator": "pencil-ruler",
+  "generateur-approches": "lightbulb",
+  "character-engine": "drama",
+  "datacollector": "archive",
+};
+const APERCUS = {
+  "la-barre": ["la-barre", "La Barre", "Du brief au bon à tirer", "Campagne fictive de la démonstration La Barre."],
+  "argos-studio": ["argos", "Argos Studio", "Explorer les campagnes", "Aperçu du répertoire public des opérations marketing."],
+  "adve-project": ["la-fusee", "La Fusée", "Découvrir La Fusée", "Accueil public du cabinet UPgraders et de La Fusée."],
+};
+function picto(nom, base = "") {
+  return `<svg class="picto" width="22" height="22" aria-hidden="true"><use href="${base}visuels/icones.svg#${nom}"/></svg>`;
+}
+function apercu(slug, base = "") {
+  const [image, titre, action, alt] = APERCUS[slug];
+  return `<a class="apercu" href="${base}composants/${slug}.html"><img width="960" height="492" loading="lazy" src="${base}visuels/${image}.webp" alt="${alt}"><span><small>${titre}</small><strong>${action}</strong></span>${picto("arrow-up-right", base)}</a>`;
+}
 
 function page({ fichier, titre, sous = "", corps, profondeur = 0 }) {
   const base = "../".repeat(profondeur);
-  const nav = NAV.map(([h, n]) =>
-    `<a href="${base}${h}"${h === fichier ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+  const nav = NAV.map(([h, n, icone]) =>
+    `<a href="${base}${h}"${h === fichier ? ' aria-current="page"' : ""}>${picto(icone, base)}${n}</a>`).join("");
+  const rubrique = NAV.find(([href]) => href === fichier);
+  const slug = fichier.split("/").pop().replace(/\.html$/, "");
+  const icone = ICONES_COMPOSANTS[slug] || rubrique?.[2] || (fichier.startsWith("produits/") ? "package-check" : "file-text");
+  if (fichier !== "index.html") {
+    corps = corps.replace(/<h1([^>]*)>/, (_, attrs) => `<h1${attrs}>${picto(icone, base)} `);
+  }
   const html = `<!doctype html>
 <html lang="fr">
 <head>
@@ -147,11 +185,13 @@ function accueil() {
   };
 
   const corps = `
-<h1>Shinkiro</h1>
-<p class="intro">Le programme qui industrialise la chaîne de valeur créative — du brief au
-livrable, du diagnostic au paiement. ${composants.length} composants, ${
-  (fleet.derives_non_canon || []).length} dérivés déclarés, et un dispositif qui
-empêche cette page de mentir.</p>
+<section class="ouverture">
+  <div><h1>Shinkiro</h1>
+  <p class="intro">Le programme qui industrialise la chaîne de valeur créative, du brief au livrable et du diagnostic au paiement.</p>
+  <a class="entree-suite" href="suite.html">Explorer les ${composants.length} composants ${picto("arrow-up-right")}</a></div>
+  <img class="gravure" src="visuels/flotte.webp" width="1200" height="800" fetchpriority="high" alt="Gravure d’un navire et de deux embarcations, vus du ciel dans leur sillage.">
+</section>
+<div class="apercus">${Object.keys(APERCUS).map(slug => apercu(slug)).join("")}</div>
 
 <div class="grille grille-4">
   <div class="carte"><div class="chiffre">${composants.length}</div><div class="chiffre-lib">composants</div></div>
@@ -184,7 +224,7 @@ ${rendre(sectionMd(readme, "La thèse").replace(/^##\s+La thèse\s*/m, "## La th
 formulation à sa démonstration.</p>
 <div class="grille grille-2">
 ${Object.entries(COUCHES).map(([cle, [nom, quoi]]) => `  <div class="carte">
-    <h3>${nom}</h3><p class="sous">${quoi}</p>
+    <img class="vignette-couche" src="visuels/${cle}.webp" width="640" height="427" alt="" loading="lazy"><h3>${nom}</h3><p class="sous">${quoi}</p>
     <div class="ets">${(parCouche[cle] || []).map((c) =>
       `<a class="et" href="composants/${ancre(c.nom)}.html">${ech(c.nom)}</a>`).join("")}</div>
   </div>`).join("\n")}
@@ -328,7 +368,7 @@ function fiches() {
 <p class="fil"><a href="../index.html">Shinkiro</a> › <a href="../suite.html">La suite</a> ›
 ${ech(LIB_COUCHE[c.couche] || c.couche)}</p>
 
-<h1><code>${ech(c.nom)}</code></h1>
+<div class="fiche-entete"><div><h1><code>${ech(c.nom)}</code></h1>
 <div class="ets" style="margin:-.4rem 0 1rem">
   ${etiquette(c.etage)} ${etiquette(c.maturite)} ${etiquette(c.vitalite)}
   <span class="et">${ech(LIB_COUCHE[c.couche] || c.couche)}</span>
@@ -337,6 +377,10 @@ ${ech(LIB_COUCHE[c.couche] || c.couche)}</p>
 </div>
 
 <p class="intro">${inline(String(c.description || ""))}</p>
+</div>
+${APERCUS[ancre(c.nom)] ? `<figure class="vue-outil"><img src="../visuels/${APERCUS[ancre(c.nom)][0]}.webp" width="960" height="492" alt=""><figcaption>${APERCUS[ancre(c.nom)][3]}</figcaption></figure>`
+  : LIB_COUCHE[c.couche] ? `<img class="planche-couche" src="../visuels/${c.couche}.webp" width="640" height="427" alt="">` : ""}
+</div>
 
 ${c.parcours ? `<p><a class="carte" href="${lienDoc(1)(c.parcours)}">Le parcours métier et ses connexions</a></p>` : ""}
 ${produits.length ? `<h2 id="produits">Ce qu'il sert</h2>
@@ -689,6 +733,7 @@ ${f.gabarits.map((g) => `<tr><td><code>${ech(g.fichier)}</code></td>
 
 rmSync(SORTIE, { recursive: true, force: true });
 mkdirSync(SORTIE, { recursive: true });
+cpSync(join(ICI, "visuels"), join(SORTIE, "visuels"), { recursive: true });
 copyFileSync(join(ICI, "style.css"), join(SORTIE, "style.css"));
 
 accueil();
