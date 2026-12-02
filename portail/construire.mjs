@@ -52,6 +52,8 @@ const ko = (n) => n == null ? "—"
 
 /* ── la page ────────────────────────────────────────────────────────── */
 
+const VERSION_STYLE = createHash("sha256").update(lire("portail/style.css")).digest("hex").slice(0, 12);
+
 const NAV = [
   ["index.html", "Accueil", "compass"],
   ["suite.html", "La suite", "layers"],
@@ -113,7 +115,7 @@ function page({ fichier, titre, sous = "", corps, profondeur = 0 }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${ech(titre)} — Shinkiro</title>
 <meta name="description" content="${ech(sous || titre)}">
-<link rel="stylesheet" href="${base}style.css">
+<link rel="stylesheet" href="${base}style.css?v=${VERSION_STYLE}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9673;</text></svg>">
 </head>
 <body>
