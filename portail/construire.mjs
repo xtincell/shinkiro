@@ -72,7 +72,7 @@ const ICONES_COMPOSANTS = {
   "indice-maturite": "gauge",
   "market-expansion-system": "globe",
   "galahad-landing": "flag",
-  "galahad": "sailboat",
+  "galahad": "network",
   "radar": "radar",
   "talos": "shield-check",
   "hulysse": "telescope",
@@ -100,8 +100,10 @@ function apercu(slug, base = "") {
 
 function page({ fichier, titre, sous = "", corps, profondeur = 0 }) {
   const base = "../".repeat(profondeur);
-  const nav = NAV.map(([h, n, icone]) =>
-    `<a href="${base}${h}"${h === fichier ? ' aria-current="page"' : ""}>${picto(icone, base)}${n}</a>`).join("");
+  const principal = ["suite.html","la-barre.html","catalogue.html","livrables.html"];
+  const lien = ([h, n]) => `<a href="${base}${h}"${h === fichier ? ' aria-current="page"' : ""}>${n}</a>`;
+  const docs = [...NAV.slice(1).filter(([h]) => !principal.includes(h)), ["maturite.html","Maturité"], ["interfaces.html","Interfaces"]];
+  const nav = principal.map(h => lien(NAV.find(([url]) => h === url))).join("");
   const rubrique = NAV.find(([href]) => href === fichier);
   const slug = fichier.split("/").pop().replace(/\.html$/, "");
   const icone = ICONES_COMPOSANTS[slug] || rubrique?.[2] || (fichier.startsWith("produits/") ? "package-check" : "file-text");
@@ -116,20 +118,29 @@ function page({ fichier, titre, sous = "", corps, profondeur = 0 }) {
 <title>${ech(titre)} — Shinkiro</title>
 <meta name="description" content="${ech(sous || titre)}">
 <link rel="stylesheet" href="${base}style.css?v=${VERSION_STYLE}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9673;</text></svg>">
+<link rel="icon" href="${base}visuels/signe.svg">
 </head>
 <body>
 <header class="bandeau"><div class="bandeau-int">
-<a class="marque" href="${base}index.html">◉ SHIN<span>KIRO</span></a>
-<nav class="nav">${nav}</nav>
+<a class="marque" href="${base}index.html" aria-label="Shinkiro, accueil"><img src="${base}visuels/signe.svg" width="40" height="32" alt="">SHINKIRO</a>
+<button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button>
+<nav class="nav" id="nav" aria-label="Navigation principale">${nav}
+<details><summary>Documentation</summary><div>${docs.map(lien).join("")}</div></details></nav>
 </div></header>
+<script>
+const menu=document.querySelector(".menu"), nav=document.querySelector("#nav"), docs=nav.querySelector("details");
+function fermer(){ menu.setAttribute("aria-expanded","false"); docs.open=false; }
+menu.onclick=()=>{ if(menu.getAttribute("aria-expanded")==="true") fermer(); else menu.setAttribute("aria-expanded","true"); };
+document.addEventListener("click",e=>{ if(!nav.contains(e.target)&&e.target!==menu) fermer(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(docs.open){docs.open=false; docs.querySelector("summary").focus();}else if(menu.getAttribute("aria-expanded")==="true"){fermer();menu.focus();} } });
+</script>
+<noscript><style>.menu{display:none}.bandeau{position:relative}.bandeau-int .nav{display:flex;position:static;flex-wrap:wrap}</style></noscript>
 <main>
 ${corps}
 </main>
 <footer class="pied">
-<p>Généré par <code>portail/construire.mjs</code> depuis <code>fleet.yml</code>,
-<code>fleet.lock.yml</code> et <code>docs/</code>. Relevé du ${ech(lock.releve_le)}.
-Rien n'est écrit ici à la main : ce qui est faux dans le portail est faux dans le manifeste.</p>
+<p>Shinkiro · UPgraders &nbsp; / &nbsp; Relevé du ${ech(lock.releve_le)}<br>
+Données du programme issues de <code>fleet.yml</code>, <code>fleet.lock.yml</code> et <code>docs/</code>.</p>
 </footer>
 </body>
 </html>`;
@@ -179,20 +190,56 @@ function accueil() {
   const parCouche = {};
   for (const c of composants) (parCouche[c.couche] ||= []).push(c);
 
-  const COUCHES = {
-    method: ["01 · Méthode", "la propriété intellectuelle"],
-    company: ["02 · Entreprise", "ce qui parle au marché"],
-    execution: ["03 · Exécution", "agents et infrastructure"],
-    tools: ["04 · Outils métier", "ce qui démontre"],
-  };
-
+  const parcours = [
+    ["method","Cadrer","ADVE transforme le diagnostic de marque en choix stratégiques. Le brief précise ce que la création doit changer."],
+    ["company","Réunir l’équipe","Chez UPgraders, l’équipe définit le périmètre avec le client et répartit les responsabilités."],
+    ["execution","Produire","Galahad coordonne les agents qui appuient la recherche et la production. Radar garde la trace du travail."],
+    ["tools","Décider","Dans La Barre, le directeur de la création confronte chaque piste au brief. Il valide la pièce ou précise ce qui doit changer."],
+  ];
   const corps = `
 <section class="ouverture">
-  <div><h1>Shinkiro</h1>
-  <p class="intro">Le programme qui industrialise la chaîne de valeur créative, du brief au livrable et du diagnostic au paiement.</p>
-  <a class="entree-suite" href="suite.html">Explorer les ${composants.length} composants ${picto("arrow-up-right")}</a></div>
-  <img class="gravure" src="visuels/flotte.webp" width="1200" height="800" fetchpriority="high" alt="Gravure d’un navire et de deux embarcations, vus du ciel dans leur sillage.">
+  <img class="atelier" src="visuels/atelier.webp" width="1536" height="1024" fetchpriority="high" alt="Alexandre Djengue trace au stylet les plans d’un robot noir et or dans son atelier.">
+  <div class="pitch">
+    <span class="repere">Programme UPgraders</span>
+    <h1>Shinkiro</h1>
+    <p>Du brief à la production, les outils de direction créative d’UPgraders en Afrique francophone.</p>
+    <div class="actions"><a class="entree-suite" href="suite.html">Explorer la suite ${picto("arrow-up-right")}</a>
+    <a href="#les-quatre-couches">Suivre un brief ↓</a></div>
+  </div>
 </section>
+<section id="les-quatre-couches">
+<div class="titre-ligne"><h2>Le parcours d’un brief</h2><a href="suite.html">${composants.length} composants ${picto("arrow-up-right")}</a></div>
+<div class="parcours">
+${parcours.map(([cle,action],i)=>`<a href="#phase-${cle}" aria-controls="phase-${cle}">
+<img width="615" height="615" src="visuels/phase-${cle}.webp" alt="">
+<span>0${i+1} / ${LIB_COUCHE[cle]}</span><strong>${action}</strong></a>`).join("")}
+</div>
+<div class="explications" aria-live="polite">
+${parcours.map(([cle,action,texte])=>`<div id="phase-${cle}"><p>${texte}</p>
+<div class="ets">${(parCouche[cle]||[]).map(c=>`<a class="et" href="composants/${ancre(c.nom)}.html">${ech(c.nom)} ${picto("arrow-up-right")}</a>`).join("")}</div></div>`).join("")}
+</div>
+</section>
+<script>
+const etapes = [...document.querySelectorAll(".parcours a")];
+function etape(lien){
+  for (const a of etapes){
+    a.setAttribute("aria-current",a===lien?"step":"false");
+    document.querySelector(a.hash).hidden = a!==lien;
+  }
+}
+function lireEtape(){etape(etapes.find(a=>a.hash===location.hash)||etapes[0]);}
+lireEtape();
+window.addEventListener("hashchange",lireEtape);
+for(const a of etapes) a.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+  e.preventDefault();
+  etape(a);
+  history.replaceState(null,"",a.hash);
+  const detail=document.querySelector(a.hash);
+  if(detail.getBoundingClientRect().bottom>innerHeight) detail.scrollIntoView({block:"nearest"});
+};
+</script>
+<h2>Les postes de travail</h2>
 <div class="apercus">${Object.keys(APERCUS).map(slug => apercu(slug)).join("")}</div>
 
 <div class="grille grille-4">
@@ -220,17 +267,6 @@ function accueil() {
 <p>${source("docs/adr/SHK-0001-programme-et-deux-etages.md")}</p>
 
 ${rendre(sectionMd(readme, "La thèse").replace(/^##\s+La thèse\s*/m, "## La thèse\n"), lienDoc(0))}
-
-<h2 id="les-quatre-couches">Les quatre couches</h2>
-<p>Ce ne sont pas des étages hiérarchiques : c'est le trajet d'une affirmation, de sa
-formulation à sa démonstration.</p>
-<div class="grille grille-2">
-${Object.entries(COUCHES).map(([cle, [nom, quoi]]) => `  <div class="carte">
-    <img class="vignette-couche" src="visuels/${cle}.webp" width="640" height="427" alt="" loading="lazy"><h3>${nom}</h3><p class="sous">${quoi}</p>
-    <div class="ets">${(parCouche[cle] || []).map((c) =>
-      `<a class="et" href="composants/${ancre(c.nom)}.html">${ech(c.nom)}</a>`).join("")}</div>
-  </div>`).join("\n")}
-</div>
 
 <section class="entree-metier">
 <h2>La suite, à hauteur de métier</h2>
@@ -262,7 +298,7 @@ function suite() {
   const composants = fleet.composants || [];
   const lignes = composants.map((c) => {
     const l = LOCK_PAR_NOM[c.nom] || {};
-    return `<tr data-couche="${ech(c.couche)}" data-etage="${ech(c.etage)}" data-maturite="${ech(c.maturite)}">
+    return `<tr data-role="${ech(String(c.description || ""))}" data-couche="${ech(c.couche)}" data-etage="${ech(c.etage)}" data-maturite="${ech(c.maturite)}">
       <td><a href="composants/${ancre(c.nom)}.html"><code>${ech(c.nom)}</code></a></td>
       <td>${ech(LIB_COUCHE[c.couche] || c.couche)}</td>
       <td>${etiquette(c.etage)}</td>
@@ -279,18 +315,18 @@ function suite() {
     `<button class="filtre" data-cle="${cle}" data-val="${ech(v)}" aria-pressed="false">${ech(LIB_COUCHE[v] || v)}</button>`).join("");
 
   const corps = `
-<h1>La suite</h1>
-<p class="intro">${composants.length} composants. Chacun s'adopte seul ou dans la suite —
-c'est ce que recouvre la distinction <code>reference</code> / <code>verse</code> : ce qu'un
-client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.</p>
-
+<section class="module">
+<div><span class="repere">Architecture du programme</span>
+<h1>La suite</h1><p>Explorez les ${composants.length} composants. Une référence peut s’adopter seule. Un composant versé intervient dans le flux d’un autre outil.</p></div>
+<img src="visuels/phase-execution.webp" alt="Assemblage de la tête du robot"></section>
+<div class="recherche"><input type="search" id="cherche" placeholder="Rechercher par nom ou par rôle…" aria-label="Rechercher par nom ou par rôle">
+<button class="filtre" data-raz="1">Réinitialiser</button></div>
 <div class="filtres">
-  ${boutons("couche", ["method", "company", "execution", "tools"])}
-  ${boutons("etage", ["reference", "verse"])}
-  ${boutons("maturite", ["produit", "utilisable", "partiel", "a-qualifier"])}
-  <button class="filtre" data-raz="1">tout</button>
+  <div><span>Couche</span>${boutons("couche", Object.keys(LIB_COUCHE))}</div>
+  <div><span>Étage</span>${boutons("etage", ["reference", "verse"])}</div>
+  <div><span>Maturité</span>${boutons("maturite", ["produit", "utilisable", "partiel", "a-qualifier"])}</div>
 </div>
-
+<output id="compte" for="cherche">${composants.length} composants</output>
 <div class="table-enveloppe"><table id="flotte">
 <thead><tr><th>Composant</th><th>Couche</th><th>Étage</th><th>Maturité</th><th>Vitalité</th>
 <th>Déploiement</th><th class="n">Fichiers</th><th class="n">Poids</th><th class="n">90 j</th></tr></thead>
@@ -313,19 +349,29 @@ ${composants.filter((c) => c.ordre_construction)
 (function () {
   var actifs = {};
   var lignes = [].slice.call(document.querySelectorAll('#flotte tbody tr'));
+  const champ = document.querySelector("#cherche");
+  const normaliser = s => s.normalize("NFD").replace(/\\p{M}/gu,"").toLowerCase().replace(/[-_]/g," ");
+  const titres = [...document.querySelectorAll("#flotte th")];
+  lignes.forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.label=titres[i].textContent));
+  champ.addEventListener("input", appliquer);
   function appliquer() {
+    let total = 0;
+    const terme = normaliser(champ.value.trim());
     lignes.forEach(function (tr) {
       var ok = Object.keys(actifs).every(function (k) {
         return !actifs[k].length || actifs[k].indexOf(tr.dataset[k]) > -1;
       });
-      tr.hidden = !ok;
+      tr.hidden = !ok || !normaliser(tr.cells[0].textContent+" "+tr.dataset.role).includes(terme);
+      if(!tr.hidden) total++;
     });
+    document.querySelector("#compte").textContent = total ? total+" composant"+(total>1?"s":"") : "Aucun résultat. Essayez un autre terme ou réinitialisez les filtres.";
+    document.querySelector("#flotte").hidden = !total;
   }
   document.querySelectorAll('.filtre').forEach(function (b) {
     b.addEventListener('click', function () {
       if (b.dataset.raz) {
-        actifs = {};
-        document.querySelectorAll('.filtre').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        actifs = {}; champ.value = "";
+        document.querySelectorAll('.filtre[data-cle]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         return appliquer();
       }
       var k = b.dataset.cle, v = b.dataset.val;
@@ -381,7 +427,7 @@ ${ech(LIB_COUCHE[c.couche] || c.couche)}</p>
 <p class="intro">${inline(String(c.description || ""))}</p>
 </div>
 ${APERCUS[ancre(c.nom)] ? `<figure class="vue-outil"><img src="../visuels/${APERCUS[ancre(c.nom)][0]}.webp" width="960" height="492" alt=""><figcaption>${APERCUS[ancre(c.nom)][3]}</figcaption></figure>`
-  : LIB_COUCHE[c.couche] ? `<img class="planche-couche" src="../visuels/${c.couche}.webp" width="640" height="427" alt="">` : ""}
+  : LIB_COUCHE[c.couche] ? `<img class="planche-couche" src="../visuels/phase-${c.couche}.webp" width="640" height="427" alt="">` : ""}
 </div>
 
 ${c.parcours ? `<p><a class="carte" href="${lienDoc(1)(c.parcours)}">Le parcours métier et ses connexions</a></p>` : ""}
@@ -460,6 +506,11 @@ function documents() {
       md = md.replace(/^\| Signal \| Ce qu'il empêche \|\n\|[-\s|]+\|\n(?:\|.*\n)+/m, "@@SIGNAUX@@\n");
     }
     let corps = rendre(md, lienDoc(0));
+    if(fichier === "la-barre.html"){
+      const fin = corps.indexOf("<h2");
+      corps = `<section class="module revue"><div><span class="repere">Direction de création</span>${corps.slice(0,fin)}</div>
+        <a href="visuels/la-barre.webp"><img src="visuels/la-barre.webp" alt="Agrandir le bureau de revue de La Barre, campagne fictive Orvelle"></a></section>` + corps.slice(fin);
+    }
     if (fichier === "dispositif.html") {
       corps = corps.includes("@@SIGNAUX@@")
         ? corps.replace(/<p>@@SIGNAUX@@<\/p>/, signauxHtml())

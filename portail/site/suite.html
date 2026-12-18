@@ -5,32 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La suite — Shinkiro</title>
 <meta name="description" content="Les 17 composants du programme">
-<link rel="stylesheet" href="style.css?v=d4e9952bf20e">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9673;</text></svg>">
+<link rel="stylesheet" href="style.css?v=92d1606886d3">
+<link rel="icon" href="visuels/signe.svg">
 </head>
 <body>
 <header class="bandeau"><div class="bandeau-int">
-<a class="marque" href="index.html">◉ SHIN<span>KIRO</span></a>
-<nav class="nav"><a href="index.html"><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#compass"/></svg>Accueil</a><a href="suite.html" aria-current="page"><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#layers"/></svg>La suite</a><a href="la-barre.html"><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#panels-top-left"/></svg>La Barre</a><a href="catalogue.html"><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#book-open"/></svg>Le catalogue</a><a href="topologie.html"><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#network"/></svg>Topologie</a><a href="decisions.html"><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#scale"/></svg>Décisions</a><a href="dispositif.html"><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#shield-check"/></svg>Anti-dérive</a><a href="livrables.html"><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#package-check"/></svg>Livrables</a><a href="perimetre.html"><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#scan"/></svg>Périmètre</a></nav>
+<a class="marque" href="index.html" aria-label="Shinkiro, accueil"><img src="visuels/signe.svg" width="40" height="32" alt="">SHINKIRO</a>
+<button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="suite.html" aria-current="page">La suite</a><a href="la-barre.html">La Barre</a><a href="catalogue.html">Le catalogue</a><a href="livrables.html">Livrables</a>
+<details><summary>Documentation</summary><div><a href="topologie.html">Topologie</a><a href="decisions.html">Décisions</a><a href="dispositif.html">Anti-dérive</a><a href="perimetre.html">Périmètre</a><a href="maturite.html">Maturité</a><a href="interfaces.html">Interfaces</a></div></details></nav>
 </div></header>
+<script>
+const menu=document.querySelector(".menu"), nav=document.querySelector("#nav"), docs=nav.querySelector("details");
+function fermer(){ menu.setAttribute("aria-expanded","false"); docs.open=false; }
+menu.onclick=()=>{ if(menu.getAttribute("aria-expanded")==="true") fermer(); else menu.setAttribute("aria-expanded","true"); };
+document.addEventListener("click",e=>{ if(!nav.contains(e.target)&&e.target!==menu) fermer(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(docs.open){docs.open=false; docs.querySelector("summary").focus();}else if(menu.getAttribute("aria-expanded")==="true"){fermer();menu.focus();} } });
+</script>
+<noscript><style>.menu{display:none}.bandeau{position:relative}.bandeau-int .nav{display:flex;position:static;flex-wrap:wrap}</style></noscript>
 <main>
 
-<h1><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#layers"/></svg> La suite</h1>
-<p class="intro">17 composants. Chacun s'adopte seul ou dans la suite —
-c'est ce que recouvre la distinction <code>reference</code> / <code>verse</code> : ce qu'un
-client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.</p>
-
+<section class="module">
+<div><span class="repere">Architecture du programme</span>
+<h1><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#layers"/></svg> La suite</h1><p>Explorez les 17 composants. Une référence peut s’adopter seule. Un composant versé intervient dans le flux d’un autre outil.</p></div>
+<img src="visuels/phase-execution.webp" alt="Assemblage de la tête du robot"></section>
+<div class="recherche"><input type="search" id="cherche" placeholder="Rechercher par nom ou par rôle…" aria-label="Rechercher par nom ou par rôle">
+<button class="filtre" data-raz="1">Réinitialiser</button></div>
 <div class="filtres">
-  <button class="filtre" data-cle="couche" data-val="method" aria-pressed="false">Méthode</button><button class="filtre" data-cle="couche" data-val="company" aria-pressed="false">Entreprise</button><button class="filtre" data-cle="couche" data-val="execution" aria-pressed="false">Exécution</button><button class="filtre" data-cle="couche" data-val="tools" aria-pressed="false">Outils métier</button>
-  <button class="filtre" data-cle="etage" data-val="reference" aria-pressed="false">reference</button><button class="filtre" data-cle="etage" data-val="verse" aria-pressed="false">verse</button>
-  <button class="filtre" data-cle="maturite" data-val="produit" aria-pressed="false">produit</button><button class="filtre" data-cle="maturite" data-val="utilisable" aria-pressed="false">utilisable</button><button class="filtre" data-cle="maturite" data-val="partiel" aria-pressed="false">partiel</button><button class="filtre" data-cle="maturite" data-val="a-qualifier" aria-pressed="false">a-qualifier</button>
-  <button class="filtre" data-raz="1">tout</button>
+  <div><span>Couche</span><button class="filtre" data-cle="couche" data-val="method" aria-pressed="false">Méthode</button><button class="filtre" data-cle="couche" data-val="company" aria-pressed="false">Entreprise</button><button class="filtre" data-cle="couche" data-val="execution" aria-pressed="false">Exécution</button><button class="filtre" data-cle="couche" data-val="tools" aria-pressed="false">Outils métier</button></div>
+  <div><span>Étage</span><button class="filtre" data-cle="etage" data-val="reference" aria-pressed="false">reference</button><button class="filtre" data-cle="etage" data-val="verse" aria-pressed="false">verse</button></div>
+  <div><span>Maturité</span><button class="filtre" data-cle="maturite" data-val="produit" aria-pressed="false">produit</button><button class="filtre" data-cle="maturite" data-val="utilisable" aria-pressed="false">utilisable</button><button class="filtre" data-cle="maturite" data-val="partiel" aria-pressed="false">partiel</button><button class="filtre" data-cle="maturite" data-val="a-qualifier" aria-pressed="false">a-qualifier</button></div>
 </div>
-
+<output id="compte" for="cherche">17 composants</output>
 <div class="table-enveloppe"><table id="flotte">
 <thead><tr><th>Composant</th><th>Couche</th><th>Étage</th><th>Maturité</th><th>Vitalité</th>
 <th>Déploiement</th><th class="n">Fichiers</th><th class="n">Poids</th><th class="n">90 j</th></tr></thead>
-<tbody><tr data-couche="method" data-etage="reference" data-maturite="produit">
+<tbody><tr data-role="La Fusée — patrimoine de marque, stratégie, actifs et opérations, et dépôt canonique de la méthode ADVE. Sources, travail manuel et assistance facultative partagent les mêmes dossiers et décisions gouvernées." data-couche="method" data-etage="reference" data-maturite="produit">
       <td><a href="composants/adve-project.html"><code>ADVE-project</code></a></td>
       <td>Méthode</td>
       <td><span class="et et-reference">reference</span></td>
@@ -41,7 +51,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">108 Mo</td>
       <td class="n">100</td>
     </tr>
-<tr data-couche="method" data-etage="reference" data-maturite="partiel">
+<tr data-role="Corpus conceptuel et cahier des charges présents. Leurs engagements gouvernent l'élaboration de marque sans prouver l'implémentation." data-couche="method" data-etage="reference" data-maturite="partiel">
       <td><a href="composants/la-fusee-blueprint.html"><code>la-fusee-blueprint</code></a></td>
       <td>Méthode</td>
       <td><span class="et et-reference">reference</span></td>
@@ -52,7 +62,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">790 Ko</td>
       <td class="n">5</td>
     </tr>
-<tr data-couche="method" data-etage="verse" data-maturite="produit">
+<tr data-role="Le diagnostic déclaratif d'entrée. Couverture explicite, bilan conservable et reprise manuelle ; une réponse manquante ne devient pas une note globale." data-couche="method" data-etage="verse" data-maturite="produit">
       <td><a href="composants/indice-maturite.html"><code>indice-maturite</code></a></td>
       <td>Méthode</td>
       <td><span class="et et-verse">verse</span></td>
@@ -63,7 +73,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">47 Ko</td>
       <td class="n">7</td>
     </tr>
-<tr data-couche="method" data-etage="verse" data-maturite="produit">
+<tr data-role="Décliner une campagne d'un marché à N marchés sans perdre la marque. Quatre types d'écart autorisés — langue, marque, SKU, réglementaire. Preuve terrain : neuf marchés, bascule de marque et de langue au Ghana." data-couche="method" data-etage="verse" data-maturite="produit">
       <td><a href="composants/market-expansion-system.html"><code>market-expansion-system</code></a></td>
       <td>Méthode</td>
       <td><span class="et et-verse">verse</span></td>
@@ -74,7 +84,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">42 Ko</td>
       <td class="n">7</td>
     </tr>
-<tr data-couche="company" data-etage="reference" data-maturite="partiel">
+<tr data-role="Page produit de galahad. Dockerfile plus un index.html." data-couche="company" data-etage="reference" data-maturite="partiel">
       <td><a href="composants/galahad-landing.html"><code>galahad-landing</code></a></td>
       <td>Entreprise</td>
       <td><span class="et et-reference">reference</span></td>
@@ -85,7 +95,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">30 Ko</td>
       <td class="n">7</td>
     </tr>
-<tr data-couche="execution" data-etage="reference" data-maturite="partiel">
+<tr data-role="Moteur de procédures, décisions IA et coordination d'infrastructure sur serveur dédié. Rôles configurables, patrouille et travaux délégués ; le jugement modèle est explicite dans les procédures. Produit d'infrastructure autonome et moyen de livraison du portefeuille." data-couche="execution" data-etage="reference" data-maturite="partiel">
       <td><a href="composants/galahad.html"><code>galahad</code></a></td>
       <td>Exécution</td>
       <td><span class="et et-reference">reference</span></td>
@@ -96,7 +106,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">883 Ko</td>
       <td class="n">83</td>
     </tr>
-<tr data-couche="execution" data-etage="reference" data-maturite="utilisable">
+<tr data-role="Tracker de tâches auto-hébergeable. Backend Node en stdlib, API façon PostgREST sur Postgres, flux RSS et JSON privés par défaut, ingestion des retours clients par LLM local, trois niveaux d'autorité. Lit les décisions de La Barre (SHK-0005)." data-couche="execution" data-etage="reference" data-maturite="utilisable">
       <td><a href="composants/radar.html"><code>radar</code></a></td>
       <td>Exécution</td>
       <td><span class="et et-reference">reference</span></td>
@@ -107,7 +117,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">2.0 Mo</td>
       <td class="n">23</td>
     </tr>
-<tr data-couche="execution" data-etage="reference" data-maturite="partiel">
+<tr data-role="Gardien de l’installation : observer la santé, diagnostiquer les incidents et préparer des réparations sous autorité. Son rôle reste distinct de l’exploration et des décisions métier." data-couche="execution" data-etage="reference" data-maturite="partiel">
       <td><a href="composants/talos.html"><code>talos</code></a></td>
       <td>Exécution</td>
       <td><span class="et et-reference">reference</span></td>
@@ -118,7 +128,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">155 Ko</td>
       <td class="n">3</td>
     </tr>
-<tr data-couche="execution" data-etage="reference" data-maturite="partiel">
+<tr data-role="Explorateur de l’installation et de ses objectifs : observer, préparer et remettre des pistes au domaine compétent. La politique de veille et l’autorité d’action doivent être explicites pour chaque installation." data-couche="execution" data-etage="reference" data-maturite="partiel">
       <td><a href="composants/hulysse.html"><code>hulysse</code></a></td>
       <td>Exécution</td>
       <td><span class="et et-reference">reference</span></td>
@@ -129,7 +139,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">58 Ko</td>
       <td class="n">3</td>
     </tr>
-<tr data-couche="execution" data-etage="reference" data-maturite="partiel">
+<tr data-role="Mémoire contextuelle partagée : observations attribuées, rappel hybride, cartes, dérivation et historique de consolidation. File de travaux entre mandataires. Ce contexte ne remplace ni une source métier ni son approbation." data-couche="execution" data-etage="reference" data-maturite="partiel">
       <td><a href="composants/danmem.html"><code>danmem</code></a></td>
       <td>Exécution</td>
       <td><span class="et et-reference">reference</span></td>
@@ -140,7 +150,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">253 Ko</td>
       <td class="n">27</td>
     </tr>
-<tr data-couche="execution" data-etage="reference" data-maturite="partiel">
+<tr data-role="Poste privilégié d'exploitation du VPS : état des services, accès, tâches/notes locales et demandes de configuration. Le portail client est une projection distincte des dossiers de marque et de campagne." data-couche="execution" data-etage="reference" data-maturite="partiel">
       <td><a href="composants/hermes-cockpit.html"><code>hermes-cockpit</code></a></td>
       <td>Exécution</td>
       <td><span class="et et-reference">reference</span></td>
@@ -151,7 +161,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">272 Ko</td>
       <td class="n">25</td>
     </tr>
-<tr data-couche="tools" data-etage="reference" data-maturite="utilisable">
+<tr data-role="Le poste de travail du directeur de la création. Du brief au livrable, et les talents qui les font. Le bureau réunit une pièce, sa version, son brief et ses critères ; les décisions portent les retours et les engagements. Application autonome, sans compte, avec export JSON." data-couche="tools" data-etage="reference" data-maturite="utilisable">
       <td><a href="composants/la-barre.html"><code>la-barre</code></a></td>
       <td>Outils métier</td>
       <td><span class="et et-reference">reference</span></td>
@@ -162,7 +172,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">8.4 Mo</td>
       <td class="n">100</td>
     </tr>
-<tr data-couche="tools" data-etage="reference" data-maturite="partiel">
+<tr data-role="Bibliothèque canonique autonome d'opérations, actifs, preuves et filiations, avec recherche et admission manuelle. Le corpus bootstrap et la veille sur fixtures ne prouvent pas une couverture vivante. La Fusée gouverne l'usage de références par une marque ; sa projection existante consomme le contrat du studio. Aucun MCP n'est écrit ; la boucle de résultats reste à recevoir." data-couche="tools" data-etage="reference" data-maturite="partiel">
       <td><a href="composants/argos-studio.html"><code>Argos-studio</code></a></td>
       <td>Outils métier</td>
       <td><span class="et et-reference">reference</span></td>
@@ -173,7 +183,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">38 Mo</td>
       <td class="n">26</td>
     </tr>
-<tr data-couche="tools" data-etage="reference" data-maturite="partiel">
+<tr data-role="Atelier LSI-CD : progression de jugement sémantique, de l'archétype au master et aux vues. Bibliothèque, brouillon et checkpoints existants." data-couche="tools" data-etage="reference" data-maturite="partiel">
       <td><a href="composants/charadesign-generator.html"><code>charadesign-generator</code></a></td>
       <td>Outils métier</td>
       <td><span class="et et-reference">reference</span></td>
@@ -184,7 +194,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">422 Ko</td>
       <td class="n">11</td>
     </tr>
-<tr data-couche="tools" data-etage="verse" data-maturite="utilisable">
+<tr data-role="Générateur d'approches publicitaires. Sans API ni dépendance externe." data-couche="tools" data-etage="verse" data-maturite="utilisable">
       <td><a href="composants/generateur-approches.html"><code>generateur-approches</code></a></td>
       <td>Outils métier</td>
       <td><span class="et et-verse">verse</span></td>
@@ -195,7 +205,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">52 Ko</td>
       <td class="n">5</td>
     </tr>
-<tr data-couche="tools" data-etage="verse" data-maturite="partiel">
+<tr data-role="Moteur autonome de contraintes de direction artistique pour un personnage, sans nom ni récit générés. Le HTML embarque son schéma ; la bibliothèque externe apporte les valeurs, mais aucun profil n'est présent dans le canon." data-couche="tools" data-etage="verse" data-maturite="partiel">
       <td><a href="composants/character-engine.html"><code>character-engine</code></a></td>
       <td>Outils métier</td>
       <td><span class="et et-verse">verse</span></td>
@@ -206,7 +216,7 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
       <td class="n">105 Ko</td>
       <td class="n">14</td>
     </tr>
-<tr data-couche="tools" data-etage="verse" data-maturite="partiel">
+<tr data-role="Acquérir des observations publiques hétérogènes, avec leur périmètre, leur date et leurs erreurs. CLI et serveur Python partagent le même reçu ; l'interface remet ce reçu, sans en déduire une santé ou une décision de marque." data-couche="tools" data-etage="verse" data-maturite="partiel">
       <td><a href="composants/datacollector.html"><code>datacollector</code></a></td>
       <td>Outils métier</td>
       <td><span class="et et-verse">verse</span></td>
@@ -243,19 +253,29 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
 (function () {
   var actifs = {};
   var lignes = [].slice.call(document.querySelectorAll('#flotte tbody tr'));
+  const champ = document.querySelector("#cherche");
+  const normaliser = s => s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[-_]/g," ");
+  const titres = [...document.querySelectorAll("#flotte th")];
+  lignes.forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.label=titres[i].textContent));
+  champ.addEventListener("input", appliquer);
   function appliquer() {
+    let total = 0;
+    const terme = normaliser(champ.value.trim());
     lignes.forEach(function (tr) {
       var ok = Object.keys(actifs).every(function (k) {
         return !actifs[k].length || actifs[k].indexOf(tr.dataset[k]) > -1;
       });
-      tr.hidden = !ok;
+      tr.hidden = !ok || !normaliser(tr.cells[0].textContent+" "+tr.dataset.role).includes(terme);
+      if(!tr.hidden) total++;
     });
+    document.querySelector("#compte").textContent = total ? total+" composant"+(total>1?"s":"") : "Aucun résultat. Essayez un autre terme ou réinitialisez les filtres.";
+    document.querySelector("#flotte").hidden = !total;
   }
   document.querySelectorAll('.filtre').forEach(function (b) {
     b.addEventListener('click', function () {
       if (b.dataset.raz) {
-        actifs = {};
-        document.querySelectorAll('.filtre').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        actifs = {}; champ.value = "";
+        document.querySelectorAll('.filtre[data-cle]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         return appliquer();
       }
       var k = b.dataset.cle, v = b.dataset.val;
@@ -270,9 +290,8 @@ client peut prendre seul, contre ce qui n'a de sens que dans le flux d'un autre.
 </script>
 </main>
 <footer class="pied">
-<p>Généré par <code>portail/construire.mjs</code> depuis <code>fleet.yml</code>,
-<code>fleet.lock.yml</code> et <code>docs/</code>. Relevé du 2026-11-18.
-Rien n'est écrit ici à la main : ce qui est faux dans le portail est faux dans le manifeste.</p>
+<p>Shinkiro · UPgraders &nbsp; / &nbsp; Relevé du 2026-11-18<br>
+Données du programme issues de <code>fleet.yml</code>, <code>fleet.lock.yml</code> et <code>docs/</code>.</p>
 </footer>
 </body>
 </html>
