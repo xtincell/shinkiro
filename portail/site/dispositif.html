@@ -29,7 +29,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(docs.open){doc
 <p><code>ADVE-project/docs/governance/adr/0100-argos-hunter-backend-port.md</code>, daté du 14 juin 2026, ouvre son contexte ainsi :</p>
 <blockquote><p>Audit (2026-06-14) : Argos n'était <strong>pas déployable</strong> — 0 % de backend.</p></blockquote>
 <p>Le même jour, <code>Argos-studio</code> contenait 184 fichiers : une API v1 complète — <code>agencies</code>, <code>awards</code>, <code>brands</code>, <code>assets</code>, <code>markets</code>, <code>references</code>, <code>sectors</code>, <code>years</code>, <code>ingest/dossier</code> — un <code>schema.prisma</code>, une migration <code>20260512171730_init</code>, un seed, et une bibliothèque qualifiée réelle. Le tout posé en un commit le 15 mai, intouché depuis.</p>
-<pre class="code" data-langue="bash"><code>gh api 'repos/xtincell/Argos-studio/commits?until=2026-06-14T23:59:59Z&amp;per_page=1'</code></pre>
+<pre tabindex="0" class="code" data-langue="bash"><code>gh api 'repos/xtincell/Argos-studio/commits?until=2026-06-14T23:59:59Z&amp;per_page=1'</code></pre>
 <p>Un mois d'écart. Un backend reconstruit parce que rien, nulle part, ne disait que l'autre existait. Le coût n'est pas le temps perdu : c'est qu'il y a désormais deux modèles de dossier de campagne à tenir d'accord, pour toujours.</p>
 <p>Ce n'est pas un défaut de rigueur. C'est un défaut d'inventaire vivant, et documenter davantage ne le répare pas : une documentation écrite à la main dérive par construction.</p>
 <h2 id="le-remede-etait-deja-ecrit">Le remède était déjà écrit</h2>
@@ -43,14 +43,14 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(docs.open){doc
 <div class="table-enveloppe"><table><thead><tr><th>Nature</th><th>Exemples</th><th>Durée de vie</th></tr></thead><tbody><tr><td><strong>Fait</strong></td><td>volumétrie, topics, licence, branche, vitalité, racines, artefacts</td><td>périmée au prochain commit</td></tr><tr><td><strong>Jugement</strong></td><td>description, <code>attention</code>, <code>manque</code>, étage, ordre de construction</td><td>stable, rédigé par un humain</td></tr></tbody></table></div>
 <p>Elles sont séparées :</p>
 <ul><li><strong><code>fleet.yml</code></strong> — le jugement. Écrit à la main, jamais généré.</li><li><strong><code>fleet.lock.yml</code></strong> — les faits. Régénérés par <code>scripts/releve-flotte.mjs</code>.</li></ul>
-<pre class="code" data-langue="bash"><code>make releve     # régénère les faits depuis l'API GitHub
+<pre tabindex="0" class="code" data-langue="bash"><code>make releve     # régénère les faits depuis l'API GitHub
 make derive     # échoue si le fichier committé ne reflète plus la réalité</code></pre>
 <p>Le relevé ne mesure <strong>que du déterministe</strong>. La volumétrie est la somme des blobs de l'arbre, jamais <code>repos.size</code> : ce dernier est calculé en tâche de fond par GitHub et renvoie 0 sur un dépôt fraîchement créé, ce qui faisait diverger deux passes consécutives. Un chiffre qui bouge sans que rien n'ait bougé fabrique de fausses dérives, et une alarme qui crie au loup finit par ne plus être lue — c'est ainsi qu'un <code>slo-check</code> a produit 541 issues que personne n'a ouvertes.</p>
 <p><strong>La tension entre les deux fichiers est l'audit.</strong> Trois champs de <code>fleet.yml</code> ressemblent à des faits mais sont des jugements, et c'est leur démenti par le <code>.lock</code> qui constitue un signal :</p>
 <div class="table-enveloppe"><table><thead><tr><th>Jugement dans <code>fleet.yml</code></th><th>Démenti par <code>fleet.lock.yml</code></th></tr></thead><tbody><tr><td><code>vitalite: actif</code></td><td><code>commits_90j: 0</code></td></tr><tr><td><code>licence: proprietaire</code></td><td><code>licence: ABSENTE</code></td></tr><tr><td><code>deploiement: {racine: views}</code></td><td><code>racines: [.]</code></td></tr></tbody></table></div>
 <h2 id="2-16-controles-deux-points-d-execution">2 · 16 contrôles, deux points d'exécution</h2>
 <p><code>scripts/signaux-flotte.mjs</code> porte les contrôles. Chacun n'écrit <strong>rien</strong> quand tout va bien, et une ligne par anomalie sinon.</p>
-<pre class="code" data-langue="bash"><code>node scripts/signaux-flotte.mjs              # tous
+<pre tabindex="0" class="code" data-langue="bash"><code>node scripts/signaux-flotte.mjs              # tous
 node scripts/signaux-flotte.mjs non-classe   # un seul
 node scripts/signaux-flotte.mjs --strict     # sort en 1 s'il trouve (pour la CI)</code></pre>
 
@@ -94,7 +94,7 @@ Chacun n'écrit rien quand tout va bien.</p>
 <p>La série <code>SHK-</code> vit dans <a href="decisions.html"><code>docs/adr/</code></a> et n'arbitre qu'<strong>entre</strong> composants — les décisions internes restent chez eux. Chaque ADR <code>Accepted</code> qui pose une règle vérifiable nomme le signal qui la défend, et ce signal existe : <code>adr-sans-signal</code> rejette aussi bien l'ADR sans contrôle que celle qui en cite un imaginaire.</p>
 <p>Une ADR peut légitimement déclarer <code>Aucun</code>. C'est une déclaration, pas un oubli.</p>
 <h2 id="controler-le-controleur">Contrôler le contrôleur</h2>
-<pre class="code" data-langue="bash"><code>make releve &amp;&amp; git diff --exit-code fleet.lock.yml   # relevé reproductible
+<pre tabindex="0" class="code" data-langue="bash"><code>make releve &amp;&amp; git diff --exit-code fleet.lock.yml   # relevé reproductible
 node scripts/signaux-flotte.mjs                      # « COHÉRENT — aucune dérive »</code></pre>
 <p>Puis laisser passer un cycle complet sans intervenir, et lire l'issue.</p>
 <ul><li>Vide : le dispositif tient.</li><li>Des dérives réelles : il fonctionne.</li><li><strong>Du bruit : c'est lui qui a dérivé.</strong> Le corriger avant de s'y fier — sinon on reproduit précisément ce qu'il est censé empêcher.</li></ul>

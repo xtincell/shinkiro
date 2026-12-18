@@ -48,7 +48,7 @@ export function rendre(md, lien = (h) => h) {
       i++;
       while (i < L.length && !L[i].startsWith("```")) buf.push(L[i++]);
       i++;
-      out.push(`<pre class="code"${langue ? ` data-langue="${echappe(langue)}"` : ""}><code>${echappe(buf.join("\n"))}</code></pre>`);
+      out.push(`<pre tabindex="0" class="code"${langue ? ` data-langue="${echappe(langue)}"` : ""}><code>${echappe(buf.join("\n"))}</code></pre>`);
       continue;
     }
 
