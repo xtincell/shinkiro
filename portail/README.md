@@ -41,3 +41,11 @@ même jour.
 
 nginx alpine servant `site/`, piloté par Coolify depuis ce sous-dossier. Le site
 étant déjà généré, l'image n'a pas besoin du dépôt entier en contexte.
+
+## Lecture et interactions
+
+`atelier.mjs` compose les écrans à partir des données du générateur. Les noms courts et intentions des 17 composants y complètent les descriptions du manifeste. Les décisions renvoient aux ADR et les données techniques restent accessibles par les volets dépliables. Le relevé est celui de la clôture du programme.
+
+`atelier.js` pilote la recherche, la sélection des couches, les versions de l’affiche et la liste des pièces attendues. L’exercice La Barre utilise deux illustrations de démonstration. Aucun verdict ne sort du navigateur. Les modèles CSV reprennent les en-têtes des gabarits. La liste des pièces interprète les tableaux JSON des règles extraites sans exécuter leur code.
+
+Les illustrations de l’atelier et des modules ont été générées pour le portail. Les captures des applications sont identifiées dans les fiches. Les polices et leurs licences se trouvent dans `visuels/`.

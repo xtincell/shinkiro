@@ -1,35 +1,19 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Périmètre — Shinkiro</title>
-<meta name="description" content="Ce qui appartient au programme, et ce qui n'y appartient pas">
-<link rel="stylesheet" href="style.css?v=92d1606886d3">
-<link rel="icon" href="visuels/signe.svg">
-</head>
-<body>
-<header class="bandeau"><div class="bandeau-int">
-<a class="marque" href="index.html" aria-label="Shinkiro, accueil"><img src="visuels/signe.svg" width="40" height="32" alt="">SHINKIRO</a>
-<button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button>
-<nav class="nav" id="nav" aria-label="Navigation principale"><a href="suite.html">La suite</a><a href="la-barre.html">La Barre</a><a href="catalogue.html">Le catalogue</a><a href="livrables.html">Livrables</a>
-<details><summary>Documentation</summary><div><a href="topologie.html">Topologie</a><a href="decisions.html">Décisions</a><a href="dispositif.html">Anti-dérive</a><a href="perimetre.html" aria-current="page">Périmètre</a><a href="maturite.html">Maturité</a><a href="interfaces.html">Interfaces</a></div></details></nav>
-</div></header>
-<script>
-const menu=document.querySelector(".menu"), nav=document.querySelector("#nav"), docs=nav.querySelector("details");
-function fermer(){ menu.setAttribute("aria-expanded","false"); docs.open=false; }
-menu.onclick=()=>{ if(menu.getAttribute("aria-expanded")==="true") fermer(); else menu.setAttribute("aria-expanded","true"); };
-document.addEventListener("click",e=>{ if(!nav.contains(e.target)&&e.target!==menu) fermer(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(docs.open){docs.open=false; docs.querySelector("summary").focus();}else if(menu.getAttribute("aria-expanded")==="true"){fermer();menu.focus();} } });
-</script>
-<noscript><style>.menu{display:none}.bandeau{position:relative}.bandeau-int .nav{display:flex;position:static;flex-wrap:wrap}</style></noscript>
-<main>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Périmètre — Shinkiro</title><meta name="description" content="Ce qui appartient au programme, et ce qui n'y appartient pas">
+<link rel="icon" href="visuels/signe.svg"><link rel="stylesheet" href="style.css?v=f94ce6589f90">
+<script defer src="atelier.js?v=f94ce6589f90"></script></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap mast"><a href="index.html" class="brand" aria-label="Shinkiro, accueil"><img src="visuels/signe.svg" alt="" width="38" height="32">SHINKIRO</a><nav id="mainnav" aria-label="Navigation principale">
+<a href="suite.html" >La suite</a><a href="la-barre.html" >La Barre</a><a href="catalogue.html" >Catalogue</a><a href="livrables.html" >Livrables</a>
+<details class="dropdown"><summary>Documentation</summary><div><a href="topologie.html" >Déploiement</a><a href="interfaces.html" >Interfaces</a><a href="maturite.html" >Maturité</a><a href="decisions.html" >Décisions</a><a href="dispositif.html" >Contrôles</a><a href="perimetre.html" aria-current="page">Périmètre</a></div></details></nav>
+<div class="utils"><button id="search" aria-label="Rechercher"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><kbd>/</kbd></button><button id="menu" aria-expanded="false" aria-controls="mainnav">Menu</button></div></div></header>
+<main id="contenu"><div class="wrap library"><aside class="books"><span class="tag">Documentation</span><nav><a href="topologie.html" >Déploiement</a><a href="interfaces.html" >Interfaces</a><a href="maturite.html" >Maturité</a><a href="decisions.html" >Décisions</a><a href="dispositif.html" >Contrôles</a><a href="perimetre.html" aria-current="page">Périmètre</a></nav><img class="object" src="visuels/module-6.webp" alt=""></aside><section>
+ <div class="heading"><div><span class="tag">Référence / 2026-11-18</span><h1>Périmètre</h1></div></div>
+ <p class="question">Que couvre le programme ?</p>
 
-<h1><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#scan"/></svg> Le périmètre</h1>
-<p class="intro">Ce qui appartient au programme, ce qui n'y appartient pas, et ce qui
-ressemble à un actif du programme sans en être un.</p>
-
-<h2 id="derives">Dérivés non canon — 10 skills</h2>
+ <input type="search" id="find" placeholder="Filtrer les sujets…" aria-label="Filtrer les sujets">
+ <div class="chapters"><details class="fold" id="derives"><summary><span><small>01</small>Dérivés non canon — 10 skills</span></summary><div class="prose">
 <p>Des skills encodent une partie de la méthode. Elles <strong>n'ont pas suivi l'évolution
 du programme</strong> : ce sont des copies figées, pas des sources. Les verser dans la flotte
 ferait deux porteurs d'une même source sans propriétaire désigné — ce que
@@ -72,7 +56,7 @@ en faire.</p></div>
 </tbody></table></div>
 <p><span class="source">fleet.yml</span></p>
 
-<h2 id="lignees">Lignées archivées — 5</h2>
+</div></details><details class="fold" id="lignees"><summary><span><small>02</small>Lignées archivées — 5</span></summary><div class="prose">
 <p>La méthode a été éclatée en plusieurs dépôts sous trois orthographes. <code>ADVE-project</code>
 est canonique ; celles-ci portent le topic pour l'historique, hors flotte vivante.</p>
 <div class="table-enveloppe"><table><thead><tr><th>Dépôt</th><th>Fichiers</th><th>Note</th></tr></thead><tbody>
@@ -84,25 +68,25 @@ est canonique ; celles-ci portent le topic pour l'historique, hors flotte vivant
 </tbody></table></div>
 <p><span class="source">fleet.yml</span> <span class="source">fleet.lock.yml</span></p>
 
-<h2 id="cloison">La cloison</h2>
+</div></details><details class="fold" id="cloison"><summary><span><small>03</small>La cloison</span></summary><div class="prose">
 <p>Ce document existe pour une raison simple : <strong>ce qui n'appartient pas à Shinkiro ne doit jamais y entrer</strong>, même par commodité.</p>
-<h2 id="matanga-est-l-employeur-pas-le-produit">MATANGA est l'employeur, pas le produit</h2>
+</div></details><details class="fold" id="matanga-est-l-employeur-pas-le-produit"><summary><span><small>04</small>MATANGA est l'employeur, pas le produit</span></summary><div class="prose">
 <div class="table-enveloppe"><table><thead><tr><th>Dépôt</th><th>Nature</th></tr></thead><tbody><tr><td><code>Matanga-Creative-dashboard</code></td><td>Travail salarié</td></tr><tr><td><code>matanga-hermes-mcp</code></td><td>Travail salarié</td></tr><tr><td><code>ADVERTIS-Matanga</code></td><td>Travail salarié</td></tr></tbody></table></div>
 <p>Ces dépôts <strong>ne rejoignent jamais Shinkiro</strong>, ne portent pas la marque ADVE en public et ne servent pas d'argument de consultance. C'est une question de propriété, pas de rangement.</p>
 <p>Ils portent le topic <code>employer-work</code>.</p>
-<h2 id="spawt-appartient-a-spawt">Spawt appartient à Spawt</h2>
+</div></details><details class="fold" id="spawt-appartient-a-spawt"><summary><span><small>05</small>Spawt appartient à Spawt</span></summary><div class="prose">
 <div class="table-enveloppe"><table><thead><tr><th>Dépôt</th><th>Nature</th></tr></thead><tbody><tr><td><code>spawt-meute-quiz</code> · <code>spawt-ci-mobile-v1-mvp</code> · <code>project_spawt</code> · <code>project_spawt_mobile_ci</code></td><td>Produit client</td></tr></tbody></table></div>
 <p>Utilisables comme <strong>cas d'usage documenté</strong>, jamais comme actif du programme.</p>
 <p>Ils portent le topic <code>client-work</code>.</p>
-<h2 id="banahealth-projet-client">BanaHealth : projet client</h2>
+</div></details><details class="fold" id="banahealth-projet-client"><summary><span><small>06</small>BanaHealth : projet client</span></summary><div class="prose">
 <p><code>banahealth</code> porte le site livré au client et son cycle de maintenance. Il reste un projet à suivre et à intégrer dans les parcours du Shinkiro ; son contenu et son code client ne deviennent pas un composant réutilisable de la flotte. Cette classification ne le retire pas de l’audit des projets actuels.</p>
-<h2 id="le-laboratoire">Le laboratoire</h2>
+</div></details><details class="fold" id="le-laboratoire"><summary><span><small>07</small>Le laboratoire</span></summary><div class="prose">
 <div class="table-enveloppe"><table><thead><tr><th>Dépôt</th><th>Nature</th></tr></thead><tbody><tr><td><code>neo-kinara</code></td><td>cRPG narratif rogue-lite</td></tr><tr><td><code>15B_Stories</code></td><td>Moteur narratif à choix</td></tr><tr><td><code>atlas-of-recorded-sound</code></td><td>Généalogie navigable de 285 genres musicaux</td></tr><tr><td><code>CosmicMachine</code></td><td>Prototype créatif</td></tr><tr><td><code>Tauri-v1</code></td><td>Carnet local de trésorerie et justificatifs ; pas de facturation commerciale reçue</td></tr><tr><td><code>BlackNoteWeb</code></td><td>Le premier dépôt</td></tr></tbody></table></div>
 <p>Recherche personnelle. Ce n'est pas du bruit — c'est de la curiosité assumée — mais ça ne doit pas brouiller la lecture du profil. Topic <code>lab</code>.</p>
-<h2 id="adjacent-mais-dehors">Adjacent, mais dehors</h2>
+</div></details><details class="fold" id="adjacent-mais-dehors"><summary><span><small>08</small>Adjacent, mais dehors</span></summary><div class="prose">
 <p><code>Folio_Spark</code> est le portfolio personnel. Il vend <strong>la personne</strong>, pas la méthode. Il reste sur le compte personnel et hors de l'organisation.</p>
 <p><code>wiki-prive</code> est le complément privé du wiki de <code>Folio_Spark</code>. Il suit le même classement : privé, personnel, hors flotte. Relevé le 10 novembre 2026 ; son contenu n'a pas été lu pour le classer, seule sa description l'a été.</p>
-<h2 id="cockpit-role-qualifie-acces-a-cloisonner">Cockpit : rôle qualifié, accès à cloisonner</h2>
+</div></details><details class="fold" id="cockpit-role-qualifie-acces-a-cloisonner"><summary><span><small>09</small>Cockpit : rôle qualifié, accès à cloisonner</span></summary><div class="prose">
 <p><code>hermes-cockpit</code> est confronté à sa source et au service du VPS : poste privilégié d’exploitation, avec projection de portail Matanga. Ce rôle permet de documenter son fonctionnement ; il ne transfère pas la propriété des données de l’employeur au programme. Les données client, secrets et droits du portail restent propres à leur installation. Réutilisation commerciale, isolation et partage avec le cockpit Galahad restent à qualifier. Voir <a href="https://github.com/xtincell/shinkiro/blob/main/docs/RECEPTION-COCKPIT.md">RECEPTION-COCKPIT.md</a>.</p>
 <div class="table-enveloppe"><table><thead><tr><th>Nature</th><th>Dépôts</th></tr></thead><tbody>
 <tr><td><code>employeur</code></td><td><code>Matanga-Creative-dashboard</code> <code>matanga-hermes-mcp</code> <code>ADVERTIS-Matanga</code></td></tr>
@@ -111,11 +95,13 @@ est canonique ; celles-ci portent le topic pour l'historique, hors flotte vivant
 <tr><td><code>adjacent</code></td><td><code>Folio_Spark</code> <code>wiki-prive</code></td></tr>
 <tr><td><code>archives</code></td><td><code>ADVERT-web</code> <code>BrandForge</code></td></tr>
 </tbody></table></div>
-<p><span class="source">fleet.yml</span> <span class="source">docs/CLOISON.md</span></p>
-</main>
-<footer class="pied">
-<p>Shinkiro · UPgraders &nbsp; / &nbsp; Relevé du 2026-11-18<br>
-Données du programme issues de <code>fleet.yml</code>, <code>fleet.lock.yml</code> et <code>docs/</code>.</p>
-</footer>
-</body>
-</html>
+<p><span class="source">fleet.yml</span> <span class="source">docs/CLOISON.md</span></p></div></details><details class="fold" ><summary>Contexte et sources</summary><div class="prose">
+
+<p class="intro">Ce qui appartient au programme, ce qui n'y appartient pas, et ce qui
+ressemble à un actif du programme sans en être un.</p>
+
+</div></details></div><output id="matches"></output>
+ </section></div></main>
+<footer><div class="wrap line"><a href="index.html" class="brand" aria-label="Shinkiro, accueil"><img src="visuels/signe.svg" alt="" width="38" height="32">SHINKIRO</a><span>UPgraders · Programme clos le 18 novembre 2026</span><a href="#contenu">Retour en haut ↑</a></div></footer>
+<dialog aria-label="Rechercher"><div class="line"><input aria-label="Rechercher dans Shinkiro" id="query" type="search" placeholder="Outil, offre, documentation…" autofocus><button aria-label="Fermer" id="close">×</button></div><div class="results"><a href="index.html" data-key="">Shinkiro<small>Accueil</small></a><a href="suite.html" data-key="">La suite<small>Navigation</small></a><a href="la-barre.html" data-key="">La Barre<small>Navigation</small></a><a href="catalogue.html" data-key="">Catalogue<small>Navigation</small></a><a href="livrables.html" data-key="">Livrables<small>Navigation</small></a><a href="composants/adve-project.html" data-key="ADVE-project Relier le diagnostic de marque à la stratégie et aux opérations.">La Fusée<small>Méthode</small></a><a href="composants/la-fusee-blueprint.html" data-key="la-fusee-blueprint Consulter les principes de conception de La Fusée.">La Fusée · Plans<small>Méthode</small></a><a href="composants/indice-maturite.html" data-key="indice-maturite Évaluer sa maturité créative et conserver son bilan.">Indice ADVE<small>Méthode</small></a><a href="composants/market-expansion-system.html" data-key="market-expansion-system Adapter une campagne à chaque pays en préservant la marque.">Multi-marchés<small>Méthode</small></a><a href="composants/galahad-landing.html" data-key="galahad-landing Présenter les services de Galahad à un client.">Galahad · Vitrine<small>Entreprise</small></a><a href="composants/galahad.html" data-key="galahad Confier des procédures et des tâches de coordination à des agents.">Galahad<small>Exécution</small></a><a href="composants/radar.html" data-key="radar Suivre les tâches et retrouver chaque événement du projet.">Radar<small>Exécution</small></a><a href="composants/talos.html" data-key="talos Surveiller l’installation et préparer les réparations.">Talos<small>Exécution</small></a><a href="composants/hulysse.html" data-key="hulysse Explorer les pistes d’amélioration de l’installation.">Hulysse<small>Exécution</small></a><a href="composants/danmem.html" data-key="danmem Partager le contexte et la mémoire entre les agents.">Danmem<small>Exécution</small></a><a href="composants/hermes-cockpit.html" data-key="hermes-cockpit Piloter les services du serveur depuis un poste réservé.">Hermès<small>Exécution</small></a><a href="composants/la-barre.html" data-key="la-barre Examiner une version, préciser les corrections et signer le bon à tirer.">La Barre<small>Outils métier</small></a><a href="composants/argos-studio.html" data-key="Argos-studio Retrouver une campagne, ses créations et les preuves associées.">Argos Studio<small>Outils métier</small></a><a href="composants/charadesign-generator.html" data-key="charadesign-generator Passer de l’archétype au modèle et à ses vues.">Atelier personnage<small>Outils métier</small></a><a href="composants/generateur-approches.html" data-key="generateur-approches Explorer plusieurs angles pour une même campagne.">Approches publicitaires<small>Outils métier</small></a><a href="composants/character-engine.html" data-key="character-engine Définir les contraintes visuelles d’un personnage.">Moteur personnage<small>Outils métier</small></a><a href="composants/datacollector.html" data-key="datacollector Recueillir des observations publiques en conservant leur provenance.">DataCollector<small>Outils métier</small></a><a href="produits/01.html" data-key="Diagnostiquer Repérer un premier levier de progrès.">Creative Opportunity Check<small>Catalogue</small></a><a href="produits/02.html" data-key="Auditer Comparer les pratiques de création sur huit piliers.">Creative Operations Audit<small>Catalogue</small></a><a href="produits/03.html" data-key="Tester Mesurer le temps gagné sur une campagne pilote.">Transformation Pilot<small>Catalogue</small></a><a href="produits/04.html" data-key="Accélérer Organiser une production à plus grande échelle.">Content Velocity System<small>Catalogue</small></a><a href="produits/05.html" data-key="Opérer Assurer la production continue des contenus.">Content Operations<small>Catalogue</small></a><a href="produits/06.html" data-key="Étendre Déployer une campagne dans plusieurs pays.">Content Expansion Modules<small>Catalogue</small></a><a href="produits/07.html" data-key="Transformer Repenser le fonctionnement de la direction créative.">Creative Transformation Program<small>Catalogue</small></a><a href="livrables.html#la-production-creative" data-key="Ce qu'un livrable créatif exige pour être fini — et ce que coûte chaque pièce manquante.">La production créative<small>Livrables</small></a><a href="livrables.html#le-document-strategique" data-key="Les sorties d'une séquence assemblées en document exportable.">Le document stratégique<small>Livrables</small></a><a href="livrables.html#le-deploiement-multi-marches" data-key="Un master, N marchés, sans perdre la marque.">Le déploiement multi-marchés<small>Livrables</small></a><a href="topologie.html" data-key="Où tourne chaque composant ?">Déploiement<small>Documentation</small></a><a href="interfaces.html" data-key="Quelles données les outils échangent-ils ?">Interfaces<small>Documentation</small></a><a href="maturite.html" data-key="Quels outils étaient prêts à la clôture ?">Maturité<small>Documentation</small></a><a href="decisions.html" data-key="Quels choix engagent plusieurs outils ?">Décisions<small>Documentation</small></a><a href="dispositif.html" data-key="Comment détecter les écarts entre code et documentation ?">Contrôles<small>Documentation</small></a><a href="perimetre.html" data-key="Que couvre le programme ?">Périmètre<small>Documentation</small></a></div><output></output></dialog>
+</body></html>

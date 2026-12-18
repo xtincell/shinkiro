@@ -1,44 +1,32 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anti-dérive — Shinkiro</title>
-<meta name="description" content="Anti-dérive">
-<link rel="stylesheet" href="style.css?v=92d1606886d3">
-<link rel="icon" href="visuels/signe.svg">
-</head>
-<body>
-<header class="bandeau"><div class="bandeau-int">
-<a class="marque" href="index.html" aria-label="Shinkiro, accueil"><img src="visuels/signe.svg" width="40" height="32" alt="">SHINKIRO</a>
-<button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button>
-<nav class="nav" id="nav" aria-label="Navigation principale"><a href="suite.html">La suite</a><a href="la-barre.html">La Barre</a><a href="catalogue.html">Le catalogue</a><a href="livrables.html">Livrables</a>
-<details><summary>Documentation</summary><div><a href="topologie.html">Topologie</a><a href="decisions.html">Décisions</a><a href="dispositif.html" aria-current="page">Anti-dérive</a><a href="perimetre.html">Périmètre</a><a href="maturite.html">Maturité</a><a href="interfaces.html">Interfaces</a></div></details></nav>
-</div></header>
-<script>
-const menu=document.querySelector(".menu"), nav=document.querySelector("#nav"), docs=nav.querySelector("details");
-function fermer(){ menu.setAttribute("aria-expanded","false"); docs.open=false; }
-menu.onclick=()=>{ if(menu.getAttribute("aria-expanded")==="true") fermer(); else menu.setAttribute("aria-expanded","true"); };
-document.addEventListener("click",e=>{ if(!nav.contains(e.target)&&e.target!==menu) fermer(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(docs.open){docs.open=false; docs.querySelector("summary").focus();}else if(menu.getAttribute("aria-expanded")==="true"){fermer();menu.focus();} } });
-</script>
-<noscript><style>.menu{display:none}.bandeau{position:relative}.bandeau-int .nav{display:flex;position:static;flex-wrap:wrap}</style></noscript>
-<main>
-<h1 id="la-derive-et-ce-qui-la-retient"><svg class="picto" width="22" height="22" aria-hidden="true"><use href="visuels/icones.svg#shield-check"/></svg> La dérive, et ce qui la retient</h1>
-<h2 id="ce-que-ca-a-coute">Ce que ça a coûté</h2>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-dérive — Shinkiro</title><meta name="description" content="Anti-dérive">
+<link rel="icon" href="visuels/signe.svg"><link rel="stylesheet" href="style.css?v=f94ce6589f90">
+<script defer src="atelier.js?v=f94ce6589f90"></script></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap mast"><a href="index.html" class="brand" aria-label="Shinkiro, accueil"><img src="visuels/signe.svg" alt="" width="38" height="32">SHINKIRO</a><nav id="mainnav" aria-label="Navigation principale">
+<a href="suite.html" >La suite</a><a href="la-barre.html" >La Barre</a><a href="catalogue.html" >Catalogue</a><a href="livrables.html" >Livrables</a>
+<details class="dropdown"><summary>Documentation</summary><div><a href="topologie.html" >Déploiement</a><a href="interfaces.html" >Interfaces</a><a href="maturite.html" >Maturité</a><a href="decisions.html" >Décisions</a><a href="dispositif.html" aria-current="page">Contrôles</a><a href="perimetre.html" >Périmètre</a></div></details></nav>
+<div class="utils"><button id="search" aria-label="Rechercher"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><kbd>/</kbd></button><button id="menu" aria-expanded="false" aria-controls="mainnav">Menu</button></div></div></header>
+<main id="contenu"><div class="wrap library"><aside class="books"><span class="tag">Documentation</span><nav><a href="topologie.html" >Déploiement</a><a href="interfaces.html" >Interfaces</a><a href="maturite.html" >Maturité</a><a href="decisions.html" >Décisions</a><a href="dispositif.html" aria-current="page">Contrôles</a><a href="perimetre.html" >Périmètre</a></nav><img class="object" src="visuels/module-2.webp" alt=""></aside><section>
+ <div class="heading"><div><span class="tag">Référence / 2026-11-18</span><h1>Contrôles</h1></div></div>
+ <p class="question">Comment détecter les écarts entre code et documentation ?</p>
+
+ <input type="search" id="find" placeholder="Filtrer les sujets…" aria-label="Filtrer les sujets">
+ <div class="chapters"><details class="fold" id="ce-que-ca-a-coute"><summary><span><small>01</small>Ce que ça a coûté</span></summary><div class="prose">
 <p><code>ADVE-project/docs/governance/adr/0100-argos-hunter-backend-port.md</code>, daté du 14 juin 2026, ouvre son contexte ainsi :</p>
 <blockquote><p>Audit (2026-06-14) : Argos n'était <strong>pas déployable</strong> — 0 % de backend.</p></blockquote>
 <p>Le même jour, <code>Argos-studio</code> contenait 184 fichiers : une API v1 complète — <code>agencies</code>, <code>awards</code>, <code>brands</code>, <code>assets</code>, <code>markets</code>, <code>references</code>, <code>sectors</code>, <code>years</code>, <code>ingest/dossier</code> — un <code>schema.prisma</code>, une migration <code>20260512171730_init</code>, un seed, et une bibliothèque qualifiée réelle. Le tout posé en un commit le 15 mai, intouché depuis.</p>
 <pre tabindex="0" class="code" data-langue="bash"><code>gh api 'repos/xtincell/Argos-studio/commits?until=2026-06-14T23:59:59Z&amp;per_page=1'</code></pre>
 <p>Un mois d'écart. Un backend reconstruit parce que rien, nulle part, ne disait que l'autre existait. Le coût n'est pas le temps perdu : c'est qu'il y a désormais deux modèles de dossier de campagne à tenir d'accord, pour toujours.</p>
 <p>Ce n'est pas un défaut de rigueur. C'est un défaut d'inventaire vivant, et documenter davantage ne le répare pas : une documentation écrite à la main dérive par construction.</p>
-<h2 id="le-remede-etait-deja-ecrit">Le remède était déjà écrit</h2>
+</div></details><details class="fold" id="le-remede-etait-deja-ecrit"><summary><span><small>02</small>Le remède était déjà écrit</span></summary><div class="prose">
 <p><code>galahad/engine/skills/audit-coherence.json</code> :</p>
 <blockquote><p><em>Declared-vs-real consistency audit (read-only) […] The vaccine against the drift disease — what a component SAYS it is vs what it DOES.</em></p></blockquote>
 <p>Et <code>galahad/engine/skills/README.md</code> :</p>
 <blockquote><p><em>A skill is a declarative JSON contract that wraps a light model so it cannot drift. The deterministic shell does the work at zero token ; the model judges only at explicit <code>decide</code> points […] This is the shape of the one component that never drifted (the patrol) — generalised.</em></p></blockquote>
 <p>Le mécanisme était inventé, éprouvé sur un composant, et formalisé. Il ne restait qu'à le porter à l'échelle de la flotte. <code>audit-fleet</code> est <code>audit-coherence</code> d'un cran au-dessus : le second surveille un agent contre son hôte, le premier surveille le programme entier contre GitHub.</p>
-<h2 id="1-le-manifeste-se-recalcule">1 · Le manifeste se recalcule</h2>
+</div></details><details class="fold" id="1-le-manifeste-se-recalcule"><summary><span><small>03</small>1 · Le manifeste se recalcule</span></summary><div class="prose">
 <p><code>fleet.yml</code> mélangeait deux natures qui n'ont pas la même durée de vie.</p>
 <div class="table-enveloppe"><table><thead><tr><th>Nature</th><th>Exemples</th><th>Durée de vie</th></tr></thead><tbody><tr><td><strong>Fait</strong></td><td>volumétrie, topics, licence, branche, vitalité, racines, artefacts</td><td>périmée au prochain commit</td></tr><tr><td><strong>Jugement</strong></td><td>description, <code>attention</code>, <code>manque</code>, étage, ordre de construction</td><td>stable, rédigé par un humain</td></tr></tbody></table></div>
 <p>Elles sont séparées :</p>
@@ -48,7 +36,7 @@ make derive     # échoue si le fichier committé ne reflète plus la réalité<
 <p>Le relevé ne mesure <strong>que du déterministe</strong>. La volumétrie est la somme des blobs de l'arbre, jamais <code>repos.size</code> : ce dernier est calculé en tâche de fond par GitHub et renvoie 0 sur un dépôt fraîchement créé, ce qui faisait diverger deux passes consécutives. Un chiffre qui bouge sans que rien n'ait bougé fabrique de fausses dérives, et une alarme qui crie au loup finit par ne plus être lue — c'est ainsi qu'un <code>slo-check</code> a produit 541 issues que personne n'a ouvertes.</p>
 <p><strong>La tension entre les deux fichiers est l'audit.</strong> Trois champs de <code>fleet.yml</code> ressemblent à des faits mais sont des jugements, et c'est leur démenti par le <code>.lock</code> qui constitue un signal :</p>
 <div class="table-enveloppe"><table><thead><tr><th>Jugement dans <code>fleet.yml</code></th><th>Démenti par <code>fleet.lock.yml</code></th></tr></thead><tbody><tr><td><code>vitalite: actif</code></td><td><code>commits_90j: 0</code></td></tr><tr><td><code>licence: proprietaire</code></td><td><code>licence: ABSENTE</code></td></tr><tr><td><code>deploiement: {racine: views}</code></td><td><code>racines: [.]</code></td></tr></tbody></table></div>
-<h2 id="2-16-controles-deux-points-d-execution">2 · 16 contrôles, deux points d'exécution</h2>
+</div></details><details class="fold" id="2-16-controles-deux-points-d-execution"><summary><span><small>04</small>2 · 16 contrôles, deux points d'exécution</span></summary><div class="prose">
 <p><code>scripts/signaux-flotte.mjs</code> porte les contrôles. Chacun n'écrit <strong>rien</strong> quand tout va bien, et une ligne par anomalie sinon.</p>
 <pre tabindex="0" class="code" data-langue="bash"><code>node scripts/signaux-flotte.mjs              # tous
 node scripts/signaux-flotte.mjs non-classe   # un seul
@@ -84,25 +72,23 @@ Chacun n'écrit rien quand tout va bien.</p>
 <blockquote><p><strong>Prérequis</strong> — le relevé lit vingt-trois dépôts, en majorité privés. <code>GITHUB_TOKEN</code> ne voit que le dépôt courant : le workflow a besoin d'un secret <code>FLEET_TOKEN</code>, jeton <em>fine-grained</em> sur tous les dépôts, permission <strong>Contents : Read-only</strong> et rien d'autre. Sans lui, il n'échoue pas en silence — il déclare qu'il n'a pas pu mesurer.</p>
 <p><strong>Et un jeton partiel est traité comme aucun jeton.</strong> Un accès qui couvre certains dépôts et pas d'autres produirait un relevé amputé, et l'amputation se lirait comme une <em>dérive</em> — des composants qui « disparaissent » de la flotte. Le script compte donc ses échecs d'API, refuse d'écrire <code>fleet.lock.yml</code> s'il y en a un seul, et sort en 3. Le workflow traduit ce 3 en <code>non-mesurable</code>.</p>
 <p>Le même piège guette l'arbre vide : un dépôt inaccessible et un dépôt réellement vide rendent la même chose. Un arbre vide sur un dépôt non archivé est donc compté comme un échec, pas comme un fait.</p></blockquote>
-<h3 id="le-depot-du-programme-ne-se-releve-pas-lui-meme">Le dépôt du programme ne se relève pas lui-même</h3>
+<details class="fold" id="le-depot-du-programme-ne-se-releve-pas-lui-meme"><summary>Le dépôt du programme ne se relève pas lui-même</summary><div class="prose">
 <p>Un fichier ne peut pas enregistrer l'état du commit qui le contient. Écrire <code>fleet.lock.yml</code> change <code>shinkiro</code> — son nombre de fichiers, son poids, ses commits — ce qui périme à l'instant même la ligne <code>shinkiro</code> du fichier qu'on vient d'écrire. Le relevé ne serait jamais vert.</p>
 <p><code>SHK-0001</code> le disait déjà pour <code>fleet.yml</code> : le programme porte le manifeste, il n'y figure pas. La raison vaut doublement pour le relevé, et pour une raison que ce dispositif connaît bien — <strong>une alarme qui sonne toujours cesse d'être lue.</strong></p>
 <p>Le défaut n'a pas été trouvé par relecture : il l'a été au premier passage réel du workflow, qui a signalé <code>shinkiro</code> passant de 6 à 21 fichiers en fusionnant sa propre PR. Le constat était juste ; c'est sa répétition garantie qui était le défaut.</p>
-<h3 id="un-workflow-planifie-ne-tourne-que-depuis-la-branche-par-defaut">Un workflow planifié ne tourne que depuis la branche par défaut</h3>
+</div></details><details class="fold" id="un-workflow-planifie-ne-tourne-que-depuis-la-branche-par-defaut"><summary>Un workflow planifié ne tourne que depuis la branche par défaut</summary><div class="prose">
 <p>Tant que <code>fleet-drift.yml</code> n'est pas sur <code>main</code>, GitHub Actions ne le voit pas : <code>gh workflow list</code> ne le liste pas, <code>gh workflow run</code> ne le trouve pas, et le cron ne se déclenche jamais. Aucune erreur nulle part — le contrôle est simplement absent. C'est la forme la plus silencieuse de la maladie : un dispositif anti-dérive qui a lui-même dérivé en n'étant jamais installé.</p>
-<h2 id="3-les-decisions-adossees-aux-controles">3 · Les décisions, adossées aux contrôles</h2>
+</div></details></div></details><details class="fold" id="3-les-decisions-adossees-aux-controles"><summary><span><small>05</small>3 · Les décisions, adossées aux contrôles</span></summary><div class="prose">
 <p>La série <code>SHK-</code> vit dans <a href="decisions.html"><code>docs/adr/</code></a> et n'arbitre qu'<strong>entre</strong> composants — les décisions internes restent chez eux. Chaque ADR <code>Accepted</code> qui pose une règle vérifiable nomme le signal qui la défend, et ce signal existe : <code>adr-sans-signal</code> rejette aussi bien l'ADR sans contrôle que celle qui en cite un imaginaire.</p>
 <p>Une ADR peut légitimement déclarer <code>Aucun</code>. C'est une déclaration, pas un oubli.</p>
-<h2 id="controler-le-controleur">Contrôler le contrôleur</h2>
+</div></details><details class="fold" id="controler-le-controleur"><summary><span><small>06</small>Contrôler le contrôleur</span></summary><div class="prose">
 <pre tabindex="0" class="code" data-langue="bash"><code>make releve &amp;&amp; git diff --exit-code fleet.lock.yml   # relevé reproductible
 node scripts/signaux-flotte.mjs                      # « COHÉRENT — aucune dérive »</code></pre>
 <p>Puis laisser passer un cycle complet sans intervenir, et lire l'issue.</p>
 <ul><li>Vide : le dispositif tient.</li><li>Des dérives réelles : il fonctionne.</li><li><strong>Du bruit : c'est lui qui a dérivé.</strong> Le corriger avant de s'y fier — sinon on reproduit précisément ce qu'il est censé empêcher.</li></ul>
-<p><span class="source">docs/DERIVE.md</span></p>
-</main>
-<footer class="pied">
-<p>Shinkiro · UPgraders &nbsp; / &nbsp; Relevé du 2026-11-18<br>
-Données du programme issues de <code>fleet.yml</code>, <code>fleet.lock.yml</code> et <code>docs/</code>.</p>
-</footer>
-</body>
-</html>
+<p><span class="source">docs/DERIVE.md</span></p></div></details><details class="fold" ><summary>Contexte et sources</summary><div class="prose">
+</div></details></div><output id="matches"></output>
+ </section></div></main>
+<footer><div class="wrap line"><a href="index.html" class="brand" aria-label="Shinkiro, accueil"><img src="visuels/signe.svg" alt="" width="38" height="32">SHINKIRO</a><span>UPgraders · Programme clos le 18 novembre 2026</span><a href="#contenu">Retour en haut ↑</a></div></footer>
+<dialog aria-label="Rechercher"><div class="line"><input aria-label="Rechercher dans Shinkiro" id="query" type="search" placeholder="Outil, offre, documentation…" autofocus><button aria-label="Fermer" id="close">×</button></div><div class="results"><a href="index.html" data-key="">Shinkiro<small>Accueil</small></a><a href="suite.html" data-key="">La suite<small>Navigation</small></a><a href="la-barre.html" data-key="">La Barre<small>Navigation</small></a><a href="catalogue.html" data-key="">Catalogue<small>Navigation</small></a><a href="livrables.html" data-key="">Livrables<small>Navigation</small></a><a href="composants/adve-project.html" data-key="ADVE-project Relier le diagnostic de marque à la stratégie et aux opérations.">La Fusée<small>Méthode</small></a><a href="composants/la-fusee-blueprint.html" data-key="la-fusee-blueprint Consulter les principes de conception de La Fusée.">La Fusée · Plans<small>Méthode</small></a><a href="composants/indice-maturite.html" data-key="indice-maturite Évaluer sa maturité créative et conserver son bilan.">Indice ADVE<small>Méthode</small></a><a href="composants/market-expansion-system.html" data-key="market-expansion-system Adapter une campagne à chaque pays en préservant la marque.">Multi-marchés<small>Méthode</small></a><a href="composants/galahad-landing.html" data-key="galahad-landing Présenter les services de Galahad à un client.">Galahad · Vitrine<small>Entreprise</small></a><a href="composants/galahad.html" data-key="galahad Confier des procédures et des tâches de coordination à des agents.">Galahad<small>Exécution</small></a><a href="composants/radar.html" data-key="radar Suivre les tâches et retrouver chaque événement du projet.">Radar<small>Exécution</small></a><a href="composants/talos.html" data-key="talos Surveiller l’installation et préparer les réparations.">Talos<small>Exécution</small></a><a href="composants/hulysse.html" data-key="hulysse Explorer les pistes d’amélioration de l’installation.">Hulysse<small>Exécution</small></a><a href="composants/danmem.html" data-key="danmem Partager le contexte et la mémoire entre les agents.">Danmem<small>Exécution</small></a><a href="composants/hermes-cockpit.html" data-key="hermes-cockpit Piloter les services du serveur depuis un poste réservé.">Hermès<small>Exécution</small></a><a href="composants/la-barre.html" data-key="la-barre Examiner une version, préciser les corrections et signer le bon à tirer.">La Barre<small>Outils métier</small></a><a href="composants/argos-studio.html" data-key="Argos-studio Retrouver une campagne, ses créations et les preuves associées.">Argos Studio<small>Outils métier</small></a><a href="composants/charadesign-generator.html" data-key="charadesign-generator Passer de l’archétype au modèle et à ses vues.">Atelier personnage<small>Outils métier</small></a><a href="composants/generateur-approches.html" data-key="generateur-approches Explorer plusieurs angles pour une même campagne.">Approches publicitaires<small>Outils métier</small></a><a href="composants/character-engine.html" data-key="character-engine Définir les contraintes visuelles d’un personnage.">Moteur personnage<small>Outils métier</small></a><a href="composants/datacollector.html" data-key="datacollector Recueillir des observations publiques en conservant leur provenance.">DataCollector<small>Outils métier</small></a><a href="produits/01.html" data-key="Diagnostiquer Repérer un premier levier de progrès.">Creative Opportunity Check<small>Catalogue</small></a><a href="produits/02.html" data-key="Auditer Comparer les pratiques de création sur huit piliers.">Creative Operations Audit<small>Catalogue</small></a><a href="produits/03.html" data-key="Tester Mesurer le temps gagné sur une campagne pilote.">Transformation Pilot<small>Catalogue</small></a><a href="produits/04.html" data-key="Accélérer Organiser une production à plus grande échelle.">Content Velocity System<small>Catalogue</small></a><a href="produits/05.html" data-key="Opérer Assurer la production continue des contenus.">Content Operations<small>Catalogue</small></a><a href="produits/06.html" data-key="Étendre Déployer une campagne dans plusieurs pays.">Content Expansion Modules<small>Catalogue</small></a><a href="produits/07.html" data-key="Transformer Repenser le fonctionnement de la direction créative.">Creative Transformation Program<small>Catalogue</small></a><a href="livrables.html#la-production-creative" data-key="Ce qu'un livrable créatif exige pour être fini — et ce que coûte chaque pièce manquante.">La production créative<small>Livrables</small></a><a href="livrables.html#le-document-strategique" data-key="Les sorties d'une séquence assemblées en document exportable.">Le document stratégique<small>Livrables</small></a><a href="livrables.html#le-deploiement-multi-marches" data-key="Un master, N marchés, sans perdre la marque.">Le déploiement multi-marchés<small>Livrables</small></a><a href="topologie.html" data-key="Où tourne chaque composant ?">Déploiement<small>Documentation</small></a><a href="interfaces.html" data-key="Quelles données les outils échangent-ils ?">Interfaces<small>Documentation</small></a><a href="maturite.html" data-key="Quels outils étaient prêts à la clôture ?">Maturité<small>Documentation</small></a><a href="decisions.html" data-key="Quels choix engagent plusieurs outils ?">Décisions<small>Documentation</small></a><a href="dispositif.html" data-key="Comment détecter les écarts entre code et documentation ?">Contrôles<small>Documentation</small></a><a href="perimetre.html" data-key="Que couvre le programme ?">Périmètre<small>Documentation</small></a></div><output></output></dialog>
+</body></html>
