@@ -17,7 +17,7 @@ node portail/extraire-livrables.mjs  # régénère donnees/livrables.json (néce
 
 | Page | Source |
 |---|---|
-| Accueil, La suite, fiches composants | `fleet.yml` + `fleet.lock.yml` |
+| Accueil, Les outils, fiches composants | `fleet.yml` + `fleet.lock.yml` |
 | Parcours La Barre | `docs/LA-BARRE.md` |
 | Topologie, Anti-dérive, Maturité, Interfaces | `docs/*.md`, rendus tels quels |
 | Décisions | `docs/adr/SHK-*.md` |
@@ -46,6 +46,8 @@ nginx alpine servant `site/`, piloté par Coolify depuis ce sous-dossier. Le sit
 
 `atelier.mjs` compose les écrans à partir des données du générateur. Les noms courts et intentions des 17 composants y complètent les descriptions du manifeste. Les décisions renvoient aux ADR et les données techniques restent accessibles par les volets dépliables. Le relevé est celui de la clôture du programme.
 
-`atelier.js` pilote la recherche, la sélection des couches, les versions de l’affiche et la liste des pièces attendues. L’exercice La Barre utilise deux illustrations de démonstration. Aucun verdict ne sort du navigateur. Les modèles CSV reprennent les en-têtes des gabarits. La liste des pièces interprète les tableaux JSON des règles extraites sans exécuter leur code.
+Le parcours de `couverture.mjs` suit la marque fictive Orvelle. Les dix fichiers JPEG de `visuels/orvelle` reprennent les planches de démonstration d’Alexandre Djengue Mbangue / UPgraders SARL, publiées dans [La Barre](https://github.com/xtincell/la-barre/tree/b600a72b079f6c155c2ff39e2914dabfdccb283a/vitrine/demo/visuels). La revue dans `revue.mjs` distingue le choix du visuel maître, les adaptations et le bon à tirer. Aucune décision réelle n’est enregistrée.
 
-Les illustrations de l’atelier et des modules ont été générées pour le portail. Les captures des applications sont identifiées dans les fiches. Les polices et leurs licences se trouvent dans `visuels/`.
+`offres.mjs` présente le catalogue et les livrables. Les tarifs correspondent aux indications du programme lors de sa clôture. Les modèles CSV reprennent les en-têtes des gabarits. La liste des pièces interprète les tableaux JSON des règles extraites sans exécuter leur code.
+
+Les illustrations de couverture et du robot ont été générées avec ImageGen à partir des portraits d’Alexandre et des recherches de l’atelier. L’affiche en ville est une simulation. Les captures des applications sont identifiées dans les fiches. Les caractères et leurs licences se trouvent dans `visuels/`.

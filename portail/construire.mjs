@@ -124,7 +124,7 @@ const sectionMd = (md, titre) => {
 function accueil() {
   page({
     fichier: 'index.html',
-    titre: 'L’atelier',
+    titre: 'Alexandre Djengue, directeur de la création chez UPgraders',
     sous: 'Du brief au bon à tirer, la direction de création chez UPgraders.',
     corps: rendre(sectionMd(readme, 'La thèse'), lienDoc(0)),
   });
@@ -698,14 +698,12 @@ ${f.gabarits
 rmSync(SORTIE, { recursive: true, force: true });
 mkdirSync(SORTIE, { recursive: true });
 cpSync(join(ICI, 'visuels'), join(SORTIE, 'visuels'), { recursive: true });
-copyFileSync(join(ICI, 'style.css'), join(SORTIE, 'style.css'));
-
-copyFileSync(join(ICI, 'atelier.js'), join(SORTIE, 'atelier.js'));
-const version = createHash('sha256')
-  .update(lire('portail/style.css'))
-  .update(lire('portail/atelier.js'))
-  .digest('hex')
-  .slice(0, 12);
+const digest = createHash('sha256');
+for (const src of ['style.css', 'atelier.js', 'offres.css', 'offres.js', 'revue.css', 'revue.js']) {
+  copyFileSync(join(ICI, src), join(SORTIE, src));
+  digest.update(lire('portail/' + src));
+}
+const version = digest.digest('hex').slice(0, 12);
 const render = presentation({
   fleet,
   lock,
